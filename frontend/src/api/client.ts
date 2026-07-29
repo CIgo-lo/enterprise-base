@@ -1,4 +1,4 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
+import axios, { type AxiosError } from 'axios'
 import { getToken, getRefreshToken, setTokens, removeTokens } from '@/utils/token'
 import { ElMessage } from 'element-plus'
 import router from '@/router'
@@ -9,7 +9,7 @@ const http = axios.create({
 })
 
 // Request interceptor — attach Bearer token
-http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+http.interceptors.request.use((config) => {
   const token = getToken()
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
