@@ -13,6 +13,8 @@ async def lifespan(app: FastAPI):
     from app.models.base import Base
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    from seed_data import seed
+    await seed()
     yield
 
 
