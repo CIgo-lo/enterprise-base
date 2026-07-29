@@ -1,5 +1,3 @@
-from functools import wraps
-
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy import select
@@ -8,7 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
 from app.core.security import decode_token, is_blacklisted
-from app.models import User
+from app.models import User, Role
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -29,7 +27,7 @@ async def get_current_user(
     result = await db.execute(
         select(User)
         .where(User.id == int(user_id))
-        .options(selectinload(User.roles).selectinload("permissions"))
+        .options(selectinload(User.roles).selectinload(Role.permissions))
     )
     user = result.scalar_one_or_none()
     if not user or user.status != "active":
