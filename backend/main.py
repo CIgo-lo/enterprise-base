@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.api import auth, users, roles, permissions
+from app.api import auth, users, roles, permissions, dicts, configs
 
 
 @asynccontextmanager
@@ -30,6 +30,8 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(roles.router)
 app.include_router(permissions.router)
+app.include_router(dicts.router)
+app.include_router(configs.router)
 
 
 @app.get("/api/health")
