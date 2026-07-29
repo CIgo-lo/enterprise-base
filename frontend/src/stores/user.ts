@@ -43,9 +43,44 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  function buildMenuTree(_perms: string[]): any[] {
-    // Will be implemented by Task 15 dynamic routes logic
-    return []
+  interface MenuItem {
+    name: string
+    path: string
+    icon: string
+    code: string
+    children?: MenuItem[]
+  }
+
+  function buildMenuTree(perms: string[]): any[] {
+    // Hardcoded menu structure matching seed data permission tree
+    const menuItems: MenuItem[] = [
+      {
+        name: '系统管理',
+        path: '/system',
+        icon: 'Setting',
+        code: 'system',
+        children: [
+          { name: '用户管理', path: '/system/user', icon: 'User', code: 'system:user' },
+          { name: '角色管理', path: '/system/role', icon: 'UserFilled', code: 'system:role' },
+          { name: '菜单管理', path: '/system/menu', icon: 'Menu', code: 'system:menu' },
+        ],
+      },
+      { name: '数据字典', path: '/dict', icon: 'Notebook', code: 'dict' },
+      { name: '系统配置', path: '/config', icon: 'Tools', code: 'config' },
+    ]
+
+    // Filter menu items based on user permissions
+    return menuItems
+      .filter((item) => perms.includes(item.code))
+      .map((item) => {
+        if (item.children) {
+          return {
+            ...item,
+            children: item.children.filter((child) => perms.includes(child.code)),
+          }
+        }
+        return item
+      })
   }
 
   function hasPermission(perm: string): boolean {
