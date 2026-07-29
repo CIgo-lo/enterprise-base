@@ -66,9 +66,14 @@ const staticRoutes: RouteRecordRaw[] = [
     ],
   },
   {
-    path: '/:pathMatch(.*)*',
+    path: '/404',
     name: 'NotFound',
     component: () => import('@/views/NotFound.vue'),
+    meta: { title: '404' },
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/404',
   },
 ]
 
