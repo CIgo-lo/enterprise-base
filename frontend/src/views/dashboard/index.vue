@@ -135,18 +135,18 @@ function countTreeItems(tree: any[]): number {
 onMounted(async () => {
   try {
     const [usersRes, rolesRes, permsRes] = await Promise.all([
-      getUsers({ pageSize: 1 }),
-      getRoles({ pageSize: 1 }),
+      getUsers({ page_size: 1 }),
+      getRoles({ page_size: 1 }),
       getPermissionTree(),
     ])
-    if (usersRes.data?.code === 200 && usersRes.data?.data) {
-      stats.userCount = usersRes.data.data.total || 0
+    if (usersRes.code === 200 && usersRes.data) {
+      stats.userCount = usersRes.data.total || 0
     }
-    if (rolesRes.data?.code === 200 && rolesRes.data?.data) {
-      stats.roleCount = rolesRes.data.data.total || 0
+    if (rolesRes.code === 200 && rolesRes.data) {
+      stats.roleCount = rolesRes.data.total || 0
     }
-    if (permsRes.data?.code === 200 && permsRes.data?.data) {
-      const treeData = Array.isArray(permsRes.data.data) ? permsRes.data.data : []
+    if (permsRes.code === 200 && permsRes.data) {
+      const treeData = Array.isArray(permsRes.data) ? permsRes.data : []
       stats.menuCount = countTreeItems(treeData)
     }
   } catch {

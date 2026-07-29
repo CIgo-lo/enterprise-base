@@ -7,15 +7,13 @@ export interface ConfigQueryParams {
 export interface ConfigRecord {
   id: number
   config_key: string
-  config_name: string
   config_group: string
   config_value: string
   dict_type_code: string | null
-  sort_order: number
 }
 
 export interface ConfigUpdateData {
-  value: string
+  config_value: string
 }
 
 export function getConfigs(params?: ConfigQueryParams) {

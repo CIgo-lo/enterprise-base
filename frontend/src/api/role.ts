@@ -3,7 +3,7 @@ import http from './client'
 export interface RoleQueryParams {
   keyword?: string
   page?: number
-  pageSize?: number
+  page_size?: number
 }
 
 export interface RoleFormData {
@@ -11,7 +11,7 @@ export interface RoleFormData {
   code: string
   description?: string
   status?: string
-  sort_order?: number
+  sort?: number
 }
 
 export function getRoles(params: RoleQueryParams) {

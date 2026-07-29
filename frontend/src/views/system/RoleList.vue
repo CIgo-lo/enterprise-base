@@ -37,7 +37,7 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="sort_order" label="排序" width="80" align="center" />
+        <el-table-column prop="sort" label="排序" width="80" align="center" />
         <el-table-column prop="created_at" label="创建时间" width="170" show-overflow-tooltip />
         <el-table-column label="操作" width="280" fixed="right">
           <template #default="{ row }">
@@ -47,7 +47,7 @@
             <el-button
               link
               type="primary"
-              v-permission="['role:assign-permission']"
+              v-permission="['role:assign-perm']"
               @click="handleAssignPermissions(row)"
             >
               分配权限
@@ -62,7 +62,7 @@
       <div class="pagination-wrapper">
         <el-pagination
           v-model:current-page="pagination.page"
-          v-model:page-size="pagination.pageSize"
+          v-model:page-size="pagination.page_size"
           :total="pagination.total"
           :page-sizes="[10, 20, 50, 100]"
           layout="total, sizes, prev, pager, next, jumper"
@@ -115,9 +115,9 @@
             <el-radio value="inactive">停用</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="排序" prop="sort_order">
+        <el-form-item label="排序" prop="sort">
           <el-input-number
-            v-model="formData.sort_order"
+            v-model="formData.sort"
             :min="0"
             :max="9999"
             placeholder="排序号"
@@ -196,7 +196,7 @@ interface RoleRecord {
   code: string
   description: string
   status: string
-  sort_order: number
+  sort: number
   permission_ids?: number[]
   created_at: string
 }
@@ -236,7 +236,7 @@ const loading = ref(false)
 
 const pagination = reactive({
   page: 1,
-  pageSize: 10,
+  page_size: 10,
   total: 0,
 })
 
@@ -245,7 +245,7 @@ async function fetchData() {
   try {
     const params: RoleQueryParams = {
       page: pagination.page,
-      pageSize: pagination.pageSize,
+      page_size: pagination.page_size,
     }
     if (searchForm.keyword) params.keyword = searchForm.keyword
 
@@ -276,7 +276,7 @@ const initialFormData = (): RoleFormData => ({
   code: '',
   description: '',
   status: 'active',
-  sort_order: 0,
+  sort: 0,
 })
 
 const formData = reactive<RoleFormData>(initialFormData())
@@ -308,7 +308,7 @@ function handleEdit(row: RoleRecord) {
   formData.code = row.code
   formData.description = row.description || ''
   formData.status = row.status
-  formData.sort_order = row.sort_order ?? 0
+  formData.sort = row.sort ?? 0
   dialogVisible.value = true
 }
 
@@ -333,7 +333,7 @@ async function handleSubmit() {
       code: formData.code,
       description: formData.description,
       status: formData.status,
-      sort_order: formData.sort_order,
+      sort: formData.sort,
     }
 
     const res: any = isCreating.value

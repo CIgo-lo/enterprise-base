@@ -97,7 +97,7 @@
       <div class="pagination-wrapper">
         <el-pagination
           v-model:current-page="pagination.page"
-          v-model:page-size="pagination.pageSize"
+          v-model:page-size="pagination.page_size"
           :total="pagination.total"
           :page-sizes="[10, 20, 50, 100]"
           layout="total, sizes, prev, pager, next, jumper"
@@ -156,7 +156,7 @@
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="formData.status">
             <el-radio value="active">启用</el-radio>
-            <el-radio value="inactive">停用</el-radio>
+            <el-radio value="disabled">停用</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -249,7 +249,7 @@ const statusOptions = ref<DictItem[]>([])
 
 async function fetchStatusDict() {
   try {
-    const res: any = await http.get('/dict/items', { params: { code: 'user_status' } })
+    const res: any = await http.get('/dict/types/sys_user_status/data')
     if (res.code === 200 && res.data) {
       statusOptions.value = res.data
     }
@@ -257,14 +257,14 @@ async function fetchStatusDict() {
     // Fallback to defaults if dict endpoint is unavailable
     statusOptions.value = [
       { label: '启用', value: 'active' },
-      { label: '停用', value: 'inactive' },
+      { label: '停用', value: 'disabled' },
     ]
   }
 }
 
 function statusTagType(status: string): 'success' | 'danger' | 'info' {
   if (status === 'active') return 'success'
-  if (status === 'inactive') return 'danger'
+  if (status === 'disabled') return 'danger'
   return 'info'
 }
 
@@ -291,7 +291,7 @@ const loading = ref(false)
 
 const pagination = reactive({
   page: 1,
-  pageSize: 10,
+  page_size: 10,
   total: 0,
 })
 
@@ -300,7 +300,7 @@ async function fetchData() {
   try {
     const params: UserQueryParams = {
       page: pagination.page,
-      pageSize: pagination.pageSize,
+      page_size: pagination.page_size,
     }
     if (searchForm.keyword) params.keyword = searchForm.keyword
     if (searchForm.status) params.status = searchForm.status
@@ -451,7 +451,7 @@ function handleDelete(row: UserRecord) {
 
 // ---------- Toggle Status ----------
 async function handleToggleStatus(row: UserRecord) {
-  const newStatus = row.status === 'active' ? 'inactive' : 'active'
+  const newStatus = row.status === 'active' ? 'disabled' : 'active'
   const actionLabel = newStatus === 'active' ? '启用' : '停用'
 
   try {

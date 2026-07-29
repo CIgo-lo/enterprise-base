@@ -18,7 +18,7 @@
           :key="item.id"
           class="config-row"
         >
-          <el-form-item :label="item.config_name">
+          <el-form-item :label="item.config_key">
             <div class="config-item-content">
               <!-- View mode -->
               <template v-if="editingKey !== item.config_key">
@@ -207,7 +207,7 @@ async function handleSave(item: ConfigRecord) {
       ? String(editForm.valueNum)
       : editForm.value
 
-    const res: any = await updateConfig(item.config_key, { value: newValue })
+    const res: any = await updateConfig(item.config_key, { config_value: newValue })
     if (res.code === 200) {
       ElMessage.success('配置更新成功')
       item.config_value = newValue

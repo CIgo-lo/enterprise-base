@@ -78,7 +78,7 @@
       <div class="pagination-wrapper">
         <el-pagination
           v-model:current-page="typePagination.page"
-          v-model:page-size="typePagination.pageSize"
+          v-model:page-size="typePagination.page_size"
           :total="typePagination.total"
           :page-sizes="[10, 20, 50, 100]"
           layout="total, sizes, prev, pager, next, jumper"
@@ -122,7 +122,7 @@
             <span v-else class="text-muted">-</span>
           </template>
         </el-table-column>
-        <el-table-column prop="sort_order" label="排序" width="80" align="center" />
+        <el-table-column prop="sort" label="排序" width="80" align="center" />
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" v-permission="['dict:edit']" @click="handleItemEdit(row)">
@@ -138,7 +138,7 @@
       <div class="pagination-wrapper">
         <el-pagination
           v-model:current-page="itemPagination.page"
-          v-model:page-size="itemPagination.pageSize"
+          v-model:page-size="itemPagination.page_size"
           :total="itemPagination.total"
           :page-sizes="[10, 20, 50, 100]"
           layout="total, sizes, prev, pager, next, jumper"
@@ -240,9 +240,9 @@
             <el-radio :value="false">否</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="排序" prop="sort_order">
+        <el-form-item label="排序" prop="sort">
           <el-input-number
-            v-model="itemFormData.sort_order"
+            v-model="itemFormData.sort"
             :min="0"
             :max="9999"
             placeholder="排序号"
@@ -297,7 +297,7 @@ interface DictItemRecord {
   value: string
   css_class: string
   is_default: boolean
-  sort_order: number
+  sort: number
 }
 
 // ===================================================================
@@ -328,7 +328,7 @@ const typeLoading = ref(false)
 
 const typePagination = reactive({
   page: 1,
-  pageSize: 10,
+  page_size: 10,
   total: 0,
 })
 
@@ -339,7 +339,7 @@ async function fetchTypeData() {
   try {
     const params: DictTypeQueryParams = {
       page: typePagination.page,
-      pageSize: typePagination.pageSize,
+      page_size: typePagination.page_size,
     }
     if (typeSearchForm.keyword) params.keyword = typeSearchForm.keyword
     if (typeSearchForm.status) params.status = typeSearchForm.status
@@ -506,7 +506,7 @@ const itemLoading = ref(false)
 
 const itemPagination = reactive({
   page: 1,
-  pageSize: 10,
+  page_size: 10,
   total: 0,
 })
 
@@ -516,7 +516,7 @@ async function fetchItemData() {
   try {
     const params: DictItemQueryParams = {
       page: itemPagination.page,
-      pageSize: itemPagination.pageSize,
+      page_size: itemPagination.page_size,
     }
 
     const res: any = await getDictItems(selectedType.value.id, params)
@@ -546,7 +546,7 @@ const initialItemFormData = (): DictItemFormData => ({
   value: '',
   css_class: '',
   is_default: false,
-  sort_order: 0,
+  sort: 0,
 })
 
 const itemFormData = reactive<DictItemFormData>(initialItemFormData())
@@ -578,7 +578,7 @@ function handleItemEdit(row: DictItemRecord) {
   itemFormData.value = row.value
   itemFormData.css_class = row.css_class || ''
   itemFormData.is_default = row.is_default ?? false
-  itemFormData.sort_order = row.sort_order ?? 0
+  itemFormData.sort = row.sort ?? 0
   itemDialogVisible.value = true
 }
 
@@ -603,7 +603,7 @@ async function handleItemSubmit() {
       value: itemFormData.value,
       css_class: itemFormData.css_class,
       is_default: itemFormData.is_default,
-      sort_order: itemFormData.sort_order,
+      sort: itemFormData.sort,
     }
 
     const res: any = isItemCreating.value

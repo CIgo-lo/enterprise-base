@@ -4,7 +4,7 @@ export interface DictTypeQueryParams {
   keyword?: string
   status?: string
   page?: number
-  pageSize?: number
+  page_size?: number
 }
 
 export interface DictTypeFormData {
@@ -16,15 +16,17 @@ export interface DictTypeFormData {
 
 export interface DictItemQueryParams {
   page?: number
-  pageSize?: number
+  page_size?: number
+  dict_type_id?: number
 }
 
 export interface DictItemFormData {
+  dict_type_id?: number
   label: string
   value: string
   css_class?: string
   is_default?: boolean
-  sort_order?: number
+  sort?: number
 }
 
 export function getDictTypes(params: DictTypeQueryParams) {
@@ -44,17 +46,17 @@ export function deleteDictType(id: number) {
 }
 
 export function getDictItems(typeId: number, params: DictItemQueryParams) {
-  return http.get(`/dict/types/${typeId}/items`, { params })
+  return http.get('/dict/data', { params: { ...params, dict_type_id: typeId } })
 }
 
 export function createDictItem(typeId: number, data: DictItemFormData) {
-  return http.post(`/dict/types/${typeId}/items`, data)
+  return http.post('/dict/data', { ...data, dict_type_id: typeId })
 }
 
 export function updateDictItem(id: number, data: Partial<DictItemFormData>) {
-  return http.put(`/dict/items/${id}`, data)
+  return http.put(`/dict/data/${id}`, data)
 }
 
 export function deleteDictItem(id: number) {
-  return http.delete(`/dict/items/${id}`)
+  return http.delete(`/dict/data/${id}`)
 }

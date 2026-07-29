@@ -4,7 +4,7 @@ export interface UserQueryParams {
   keyword?: string
   status?: string
   page?: number
-  pageSize?: number
+  page_size?: number
 }
 
 export interface UserFormData {
@@ -34,7 +34,7 @@ export function deleteUser(id: number) {
 }
 
 export function updateUserStatus(id: number, status: string) {
-  return http.put(`/users/${id}/status`, { status })
+  return http.put(`/users/${id}/status`, null, { params: { status_val: status } })
 }
 
 export function assignUserRoles(id: number, roleIds: number[]) {

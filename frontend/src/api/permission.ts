@@ -8,7 +8,7 @@ export interface PermissionFormData {
   path?: string
   component?: string
   icon?: string
-  sort_order?: number
+  sort?: number
   visible?: boolean
   enable?: boolean
 }
@@ -30,5 +30,5 @@ export function deletePermission(id: number) {
 }
 
 export function updatePermissionSort(id: number, sortOrder: number) {
-  return http.put(`/permissions/${id}/sort`, { sort_order: sortOrder })
+  return http.put(`/permissions/${id}/sort`, null, { params: { sort: sortOrder } })
 }

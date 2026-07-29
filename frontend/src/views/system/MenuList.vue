@@ -46,7 +46,7 @@
             <span v-else class="text-muted">-</span>
           </template>
         </el-table-column>
-        <el-table-column prop="sort_order" label="排序" width="80" align="center" />
+        <el-table-column prop="sort" label="排序" width="80" align="center" />
         <el-table-column label="可见" width="70" align="center">
           <template #default="{ row }">
             <el-switch
@@ -168,9 +168,9 @@
             <el-switch v-model="formData.enable" active-text="启用" inactive-text="停用" />
           </el-form-item>
         </template>
-        <el-form-item label="排序" prop="sort_order">
+        <el-form-item label="排序" prop="sort">
           <el-input-number
-            v-model="formData.sort_order"
+            v-model="formData.sort"
             :min="0"
             :max="9999"
             placeholder="排序号"
@@ -211,7 +211,7 @@ interface PermissionNode {
   path?: string
   component?: string
   icon?: string
-  sort_order: number
+  sort: number
   visible: boolean
   enable: boolean
   children?: PermissionNode[]
@@ -293,7 +293,7 @@ const initialFormData = (): PermissionFormData => ({
   path: '',
   component: '',
   icon: '',
-  sort_order: 0,
+  sort: 0,
   visible: true,
   enable: true,
 })
@@ -352,7 +352,7 @@ function handleEdit(row: PermissionNode) {
   formData.code = row.code
   formData.type = row.type
   formData.parent_id = row.parent_id
-  formData.sort_order = row.sort_order ?? 0
+  formData.sort = row.sort ?? 0
   formData.path = row.path || ''
   formData.component = row.component || ''
   formData.icon = row.icon || ''
@@ -394,7 +394,7 @@ async function handleSubmit() {
       code: formData.code,
       type: formData.type,
       parent_id: selectedParentId,
-      sort_order: formData.sort_order,
+      sort: formData.sort,
     }
 
     if (formData.type === 'menu') {
@@ -521,9 +521,9 @@ async function handleMoveUp(row: PermissionNode) {
   const { siblings, index } = result
   const prev = siblings[index - 1]
 
-  // Swap sort_order
-  const currentSort = row.sort_order ?? 0
-  const prevSort = prev.sort_order ?? 0
+  // Swap sort
+  const currentSort = row.sort ?? 0
+  const prevSort = prev.sort ?? 0
 
   try {
     const [res1, res2] = await Promise.all([
@@ -551,8 +551,8 @@ async function handleMoveDown(row: PermissionNode) {
   const { siblings, index } = result
   const next = siblings[index + 1]
 
-  const currentSort = row.sort_order ?? 0
-  const nextSort = next.sort_order ?? 0
+  const currentSort = row.sort ?? 0
+  const nextSort = next.sort ?? 0
 
   try {
     const [res1, res2] = await Promise.all([
