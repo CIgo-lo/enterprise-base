@@ -346,7 +346,7 @@ async function fetchTypeData() {
 
     const res: any = await getDictTypes(params)
     if (res.code === 200) {
-      typeTableData.value = res.data?.records ?? res.data ?? []
+      typeTableData.value = res.data?.items ?? []
       typePagination.total = res.data?.total ?? 0
 
       // Re-select the previously selected type if it still exists in the new data
@@ -521,7 +521,7 @@ async function fetchItemData() {
 
     const res: any = await getDictItems(selectedType.value.id, params)
     if (res.code === 200) {
-      itemTableData.value = res.data?.records ?? res.data ?? []
+      itemTableData.value = res.data?.items ?? []
       itemPagination.total = res.data?.total ?? 0
     } else {
       ElMessage.error(res.message || '获取字典项列表失败')

@@ -251,7 +251,7 @@ async function fetchData() {
 
     const res: any = await getRoles(params)
     if (res.code === 200) {
-      tableData.value = res.data?.records ?? res.data ?? []
+      tableData.value = res.data?.items ?? []
       pagination.total = res.data?.total ?? 0
     } else {
       ElMessage.error(res.message || '获取角色列表失败')

@@ -16,8 +16,8 @@ function hasPermission(el: HTMLElement, binding: DirectiveBinding<string | strin
       }
     } else {
       // v-permission（默认）— 控制可见性
-      if (!hasPerm) {
-        el.parentNode?.removeChild(el)
+      if (!hasPerm && el.parentNode) {
+        el.parentNode.removeChild(el)
       }
     }
   }, 0)
